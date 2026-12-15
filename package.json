@@ -1,0 +1,28 @@
+{
+  "name": "lantern-festival",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c yellow,magenta \"node --env-file-if-exists=.env --watch server/index.js\" \"vite\"",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "mongodb": "^6.22.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.2.5",
+    "vite": "^5.4.11"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "description": "Pixel-art lantern festival: release wishes that everyone sees rise live (React + Express + MongoDB).",
+  "author": "rohit bhoj"
+}

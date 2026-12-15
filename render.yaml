@@ -1,0 +1,17 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> pick this repo.
+# You will be asked for MONGO_URI (your MongoDB Atlas connection string).
+services:
+  - type: web
+    name: lantern-night
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: DB_NAME
+        value: lantern_night
+      - key: NODE_VERSION
+        value: "22"
